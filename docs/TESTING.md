@@ -37,3 +37,7 @@ O teste de integração usa um banco temporário separado.
 ## Dispositivo de referência
 
 O Infinix X6525 foi identificado inicialmente pelo ADB com Android 13, resolução de 720 × 1612, densidade física de 320 e 3.861.784 kB de memória física visível. O aparelho estava desconectado durante a validação final. A integração física permanece pendente.
+
+## V2
+
+Na pasta `V2/`, execute os mesmos comandos de análise, testes e build. Os testes adicionais cobrem migração de arquivo V1, backup entre versões, limites por categoria, aportes, recorrências, personalização e navegação.

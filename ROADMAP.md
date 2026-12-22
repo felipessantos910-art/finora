@@ -1,13 +1,13 @@
 # Evolução
 
-## V1
+## V1 · 1.0.0
 
-Fundação do aplicativo, registros locais, relatórios e backup JSON. O estado dos testes está em `PROJECT_STATUS.md`.
+Fundação com registros locais, relatórios e backup JSON.
 
-## V2
+## V2 · 2.0.0
 
-Após a consolidação da V1, criar um projeto Flutter independente com orçamento mensal por categoria, metas, recorrências e análises locais explicáveis. Planejar a migração do esquema antes de modificar o banco.
+Planejamento com orçamentos, metas e recorrências, categorias personalizadas, análises locais e preferências visuais.
 
 ## V3
 
-Após a consolidação da V2, avaliar exportação CSV e PDF, filtros avançados, histórico patrimonial e melhorias de personalização. Priorizar estabilidade e utilidade.
+Após validar a V2 em uso real, avaliar exportação CSV e PDF, filtros combinados, histórico patrimonial e melhorias de visualização. As funcionalidades serão selecionadas conforme a utilidade e a estabilidade.

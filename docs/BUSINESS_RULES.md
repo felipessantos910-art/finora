@@ -19,3 +19,11 @@ A média de despesas é calculada pelo total dividido pela quantidade de despesa
 ## Validação
 
 Uma transação exige valor positivo, título e categoria compatível com seu tipo. O título pode ser preenchido automaticamente com o nome da categoria. A exclusão de uma transação requer confirmação.
+
+## Planejamento da V2
+
+Os orçamentos somam despesas realizadas de cada categoria dentro do intervalo selecionado. O fim do intervalo é exclusivo. Despesas futuras não entram no valor consumido.
+
+Os aportes alteram o valor acumulado da meta e mantêm um histórico próprio. Eles não criam lançamentos no saldo.
+
+Recorrências semanais, mensais e anuais usam a data inicial como referência. Em meses curtos, a data é ajustada ao último dia disponível. O processamento avança a próxima execução e respeita a data final.

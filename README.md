@@ -1,21 +1,30 @@
 # Finora
 
-Finora é um organizador financeiro pessoal para Android. O aplicativo registra movimentações manuais, calcula saldos e apresenta relatórios a partir de um banco SQLite local.
+Finora é um organizador financeiro pessoal para Android. O aplicativo funciona com registros manuais e armazenamento SQLite local.
 
-## Estrutura
+## Versões
 
-- `V1/` contém o projeto Flutter independente.
-- `docs/` reúne a especificação, a arquitetura e os procedimentos de teste.
-- `assets/reference/` guarda a referência visual fornecida.
-- `PROJECT_STATUS.md` registra o estado de validação.
-- `CHANGELOG.md` e `ROADMAP.md` acompanham a evolução.
+- [V1](V1/README.md) contém a primeira versão funcional, 1.0.0.
+- [V2](V2/README.md) acrescenta planejamento e personalização, 2.0.0.
+- [Roteiro](ROADMAP.md) reúne os próximos passos.
 
-As versões seguintes serão criadas após a consolidação da anterior. Cada versão terá seu próprio projeto Flutter.
+Cada versão é um projeto Flutter independente. A V1 permanece disponível para execução e compilação.
 
-## Executar
+## Documentação
 
-Na pasta `V1/`, execute `flutter pub get` e `flutter run`. Consulte `V1/README.md` para os comandos de teste e compilação.
+- [Especificação](docs/PRODUCT_SPEC.md)
+- [Arquitetura](docs/ARCHITECTURE.md)
+- [Banco de dados](docs/DATABASE.md)
+- [Design system](docs/DESIGN_SYSTEM.md)
+- [Regras financeiras](docs/BUSINESS_RULES.md)
+- [Testes](docs/TESTING.md)
+- [Estado do projeto](PROJECT_STATUS.md)
+- [Histórico de alterações](CHANGELOG.md)
+
+## Executar a V2
+
+Na pasta `V2/`, execute `flutter pub get` e `flutter run`. Os comandos de testes e compilação estão no README da versão.
 
 ## Dados
 
-Os registros são armazenados no banco local do aplicativo. A exportação e a importação de JSON são iniciadas pelo usuário. O arquivo exportado contém dados em texto legível.
+Os registros ficam no dispositivo. A exportação e a importação JSON são iniciadas pelo usuário. O arquivo exportado contém dados em texto legível.

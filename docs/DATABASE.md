@@ -17,10 +17,16 @@ As referências entre tabelas são verificadas pelo SQLite. Índices atendem às
 
 ## Versão do esquema
 
-O esquema inicial é 1. Alterações futuras exigirão uma migração explícita. Uma atualização desconhecida interrompe a abertura e preserva o arquivo existente.
+O esquema inicial da V1 é 1. A V2 usa o esquema 2 e inclui a migração explícita. Uma atualização desconhecida interrompe a abertura e preserva o arquivo existente.
 
 ## Backup
 
 O formato JSON usa uma versão própria e inclui todas as tabelas. A restauração valida o formato, os identificadores, as referências e os valores antes de substituir os registros em uma transação. O usuário confirma a substituição.
 
 O arquivo exportado contém dados em texto legível.
+
+## Esquema 2
+
+As tabelas `budget_plans` e `budget_limits` armazenam períodos e limites por categoria. `goal_contributions` guarda o histórico de aportes. A tabela `settings_rows` recebe a cor de destaque e as preferências da tela inicial.
+
+A migração 1 → 2 preserva as tabelas anteriores e converte cada orçamento mensal em um plano com um limite. A versão do JSON também passa a 2. Backups da versão 1 são aceitos e seus orçamentos são convertidos na restauração.
