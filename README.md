@@ -6,6 +6,7 @@ Finora é um organizador financeiro pessoal para Android. O aplicativo funciona 
 
 - [V1](V1/README.md) contém a primeira versão funcional, 1.0.0.
 - [V2](V2/README.md) acrescenta planejamento e personalização, 2.0.0.
+- [V3](V3/README.md) acrescenta o dashboard e a central de inteligência, 3.0.0.
 - [Roteiro](ROADMAP.md) reúne os próximos passos.
 
 Cada versão é um projeto Flutter independente. A V1 permanece disponível para execução e compilação.
@@ -21,10 +22,12 @@ Cada versão é um projeto Flutter independente. A V1 permanece disponível para
 - [Estado do projeto](PROJECT_STATUS.md)
 - [Histórico de alterações](CHANGELOG.md)
 
-## Executar a V2
+## Executar a V3
 
-Na pasta `V2/`, execute `flutter pub get` e `flutter run`. Os comandos de testes e compilação estão no README da versão.
+Na pasta `V3/`, execute `flutter pub get` e `flutter run`. Os comandos de testes e compilação estão no README da versão.
 
 ## Dados
 
 Os registros ficam no dispositivo. A exportação e a importação JSON são iniciadas pelo usuário. O arquivo exportado contém dados em texto legível.
+
+A composição e as regras da V3 estão em [Dashboard e análises](docs/DASHBOARD_V3.md).

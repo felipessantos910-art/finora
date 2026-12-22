@@ -1,0 +1,344 @@
+import 'dart:math' as math;
+import 'dart:ui' as ui;
+
+import 'package:material_ui/material_ui.dart' hide LoadingIndicator;
+import 'package:intl/intl.dart';
+
+import '../../core/theme/finora_theme.dart';
+import '../../domain/analytics.dart';
+
+class CandleChart extends StatelessWidget {
+  final List<FinancialCandle> candles;
+  final int? selected;
+  final ValueChanged<int>? onSelected;
+  final ValueChanged<int>? onNavigate;
+  final bool showAverage;
+  const CandleChart({
+    super.key,
+    required this.candles,
+    this.selected,
+    this.onSelected,
+    this.onNavigate,
+    this.showAverage = true,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    if (candles.isEmpty) {
+      return const Center(child: Text('Sem dados no período.'));
+    }
+    return Semantics(
+      label: 'Gráfico de abertura, máxima, mínima e fechamento do saldo',
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          final plotWidth = math.max(1.0, constraints.maxWidth - 62);
+          return GestureDetector(
+            onTapUp: onSelected == null
+                ? null
+                : (details) {
+                    final index =
+                        (details.localPosition.dx / plotWidth * candles.length)
+                            .floor()
+                            .clamp(0, candles.length - 1);
+                    onSelected!(index);
+                  },
+            onHorizontalDragEnd: onNavigate == null
+                ? null
+                : (details) {
+                    final velocity = details.primaryVelocity ?? 0;
+                    if (velocity.abs() > 50) onNavigate!(velocity > 0 ? -1 : 1);
+                  },
+            child: CustomPaint(
+              size: Size.infinite,
+              painter: _CandlePainter(
+                candles,
+                selected,
+                showAverage,
+                context.greenColor,
+                context.redColor,
+                context.borderColor,
+                context.mutedColor,
+              ),
+            ),
+          );
+        },
+      ),
+    );
+  }
+}
+
+class _CandlePainter extends CustomPainter {
+  final List<FinancialCandle> candles;
+  final int? selected;
+  final bool showAverage;
+  final Color green, red, grid, text;
+  const _CandlePainter(
+    this.candles,
+    this.selected,
+    this.showAverage,
+    this.green,
+    this.red,
+    this.grid,
+    this.text,
+  );
+
+  void label(Canvas canvas, String value, Offset at, {double size = 10}) {
+    final painter = TextPainter(
+      text: TextSpan(
+        text: value,
+        style: TextStyle(color: text, fontSize: size),
+      ),
+      textDirection: ui.TextDirection.ltr,
+    )..layout();
+    painter.paint(canvas, at);
+    painter.dispose();
+  }
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    if (size.width < 70 || size.height < 80 || candles.isEmpty) return;
+    final width = size.width - 62;
+    final chartHeight = size.height * .70;
+    final volumeTop = chartHeight + 7;
+    final volumeHeight = size.height * .17;
+    var high = candles.first.high, low = candles.first.low, maxVolume = 0;
+    for (final c in candles) {
+      high = math.max(high, c.high);
+      low = math.min(low, c.low);
+      maxVolume = math.max(maxVolume, c.volume);
+    }
+    if (high == low) {
+      high += 100;
+      low -= 100;
+    }
+    final range = (high - low).toDouble();
+    double y(num value) => 4 + (high - value) / range * (chartHeight - 8);
+    final line = Paint()
+      ..color = grid
+      ..strokeWidth = 1;
+    for (var i = 0; i <= 4; i++) {
+      final yy = 4 + (chartHeight - 8) * i / 4;
+      canvas.drawLine(Offset(0, yy), Offset(width, yy), line);
+      final value = high - range * i / 4;
+      label(
+        canvas,
+        NumberFormat.compact(locale: 'pt_BR').format(value / 100),
+        Offset(width + 5, yy - 6),
+      );
+    }
+    final slot = width / candles.length;
+    final body = math.min(13.0, math.max(1.2, slot * .6));
+    final average = Path();
+    for (var i = 0; i < candles.length; i++) {
+      final c = candles[i], x = slot * (i + .5);
+      if (selected == i) {
+        canvas.drawRect(
+          Rect.fromLTWH(x - slot / 2, 0, slot, size.height * .88),
+          Paint()..color = green.withValues(alpha: .10),
+        );
+      }
+      final color = c.close >= c.open ? green : red;
+      final paint = Paint()
+        ..color = color
+        ..strokeWidth = math.min(1.5, slot);
+      canvas.drawLine(Offset(x, y(c.high)), Offset(x, y(c.low)), paint);
+      final top = math.min(y(c.open), y(c.close));
+      final height = math.max(1.4, (y(c.open) - y(c.close)).abs());
+      canvas.drawRRect(
+        RRect.fromRectAndRadius(
+          Rect.fromLTWH(x - body / 2, top, body, height),
+          const Radius.circular(1),
+        ),
+        paint,
+      );
+      if (maxVolume > 0 && c.volume > 0) {
+        final h = volumeHeight * c.volume / maxVolume;
+        canvas.drawRect(
+          Rect.fromLTWH(x - body / 2, volumeTop + volumeHeight - h, body, h),
+          Paint()..color = color.withValues(alpha: .40),
+        );
+      }
+      if (showAverage) {
+        final start = math.max(0, i - 4);
+        var sum = 0;
+        for (var j = start; j <= i; j++) {
+          sum += candles[j].close;
+        }
+        final yy = y(sum / (i - start + 1));
+        if (i == 0) {
+          average.moveTo(x, yy);
+        } else {
+          average.lineTo(x, yy);
+        }
+      }
+    }
+    if (showAverage) {
+      canvas.drawPath(
+        average,
+        Paint()
+          ..color = const Color(0xffe9b768)
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 1.4,
+      );
+    }
+    for (final i in {0, candles.length ~/ 2, candles.length - 1}) {
+      final date = DateFormat('dd/MM', 'pt_BR').format(candles[i].start);
+      final x = (slot * (i + .5) - 14).clamp(0.0, math.max(0.0, width - 32));
+      label(canvas, date, Offset(x.toDouble(), size.height * .89));
+    }
+  }
+
+  @override
+  bool shouldRepaint(covariant _CandlePainter old) =>
+      old.candles != candles ||
+      old.selected != selected ||
+      old.showAverage != showAverage ||
+      old.green != green ||
+      old.red != red ||
+      old.grid != grid ||
+      old.text != text;
+}
+
+class LineSeriesChart extends StatelessWidget {
+  final List<int> first;
+  final List<int>? second;
+  final List<String> labels;
+  final bool axes;
+  const LineSeriesChart({
+    super.key,
+    required this.first,
+    this.second,
+    this.labels = const [],
+    this.axes = true,
+  });
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+    label: second == null
+        ? 'Evolução do saldo'
+        : 'Receitas e despesas por período',
+    child: CustomPaint(
+      size: Size.infinite,
+      painter: _LinesPainter(
+        first,
+        second,
+        labels,
+        axes,
+        context.greenColor,
+        context.redColor,
+        context.borderColor,
+        context.mutedColor,
+      ),
+    ),
+  );
+}
+
+class _LinesPainter extends CustomPainter {
+  final List<int> first;
+  final List<int>? second;
+  final List<String> labels;
+  final bool axes;
+  final Color green, red, grid, text;
+  const _LinesPainter(
+    this.first,
+    this.second,
+    this.labels,
+    this.axes,
+    this.green,
+    this.red,
+    this.grid,
+    this.text,
+  );
+  void label(Canvas canvas, String value, Offset at) {
+    final tp = TextPainter(
+      text: TextSpan(
+        text: value,
+        style: TextStyle(color: text, fontSize: 10),
+      ),
+      textDirection: ui.TextDirection.ltr,
+    )..layout();
+    tp.paint(canvas, at);
+    tp.dispose();
+  }
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    if (first.isEmpty || size.width < 30 || size.height < 24) return;
+    final all = [...first, ...?second];
+    var high = all.reduce(math.max), low = all.reduce(math.min);
+    if (high == low) {
+      high += 100;
+      low -= 100;
+    }
+    final width = size.width - (axes ? 42 : 4),
+        height = size.height - (axes ? 19 : 4);
+    double x(int i) => first.length == 1
+        ? width / 2
+        : 2 + (width - 4) * i / (first.length - 1);
+    double y(int n) => 3 + (high - n) / (high - low) * (height - 6);
+    if (axes) {
+      final p = Paint()..color = grid;
+      for (var i = 0; i <= 3; i++) {
+        final yy = 3 + (height - 6) * i / 3;
+        canvas.drawLine(Offset(0, yy), Offset(width, yy), p);
+        label(
+          canvas,
+          NumberFormat.compact(locale: 'pt_BR')
+              .format((high - (high - low) * i / 3) / 100),
+          Offset(width + 3, yy - 6),
+        );
+      }
+    }
+    void draw(List<int> values, Color color) {
+      if (values.length != first.length || values.isEmpty) return;
+      final path = Path()..moveTo(x(0), y(values.first));
+      for (var i = 1; i < values.length; i++) {
+        path.lineTo(x(i), y(values[i]));
+      }
+      if (values.length > 1) {
+        final fill = Path.from(path)
+          ..lineTo(x(values.length - 1), height)
+          ..lineTo(x(0), height)
+          ..close();
+        canvas.drawPath(fill, Paint()..color = color.withValues(alpha: .09));
+      }
+      canvas.drawPath(
+        path,
+        Paint()
+          ..color = color
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 2
+          ..strokeCap = StrokeCap.round
+          ..strokeJoin = StrokeJoin.round,
+      );
+      canvas.drawCircle(
+        Offset(x(values.length - 1), y(values.last)),
+        3,
+        Paint()..color = color,
+      );
+    }
+
+    draw(first, green);
+    if (second != null) draw(second!, red);
+    if (axes && labels.length == first.length && labels.isNotEmpty) {
+      for (final i in {0, first.length ~/ 2, first.length - 1}) {
+        label(
+          canvas,
+          labels[i],
+          Offset((x(i) - 12).clamp(0.0, math.max(0.0, width - 28)), height + 2),
+        );
+      }
+    }
+  }
+
+  @override
+  bool shouldRepaint(covariant _LinesPainter old) =>
+      old.first != first ||
+      old.second != second ||
+      old.labels != labels ||
+      old.axes != axes ||
+      old.green != green ||
+      old.red != red ||
+      old.grid != grid ||
+      old.text != text;
+}

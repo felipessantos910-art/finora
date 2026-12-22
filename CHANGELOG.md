@@ -1,5 +1,18 @@
 # Histórico de alterações
 
+## 3.0.0
+
+- Dashboard responsivo com navegação mensal, indicadores e atalhos.
+- Trading View com candles, volume, média móvel, zoom e comparação.
+- Mapa de calor filtrável com detalhes por dia.
+- Distribuição por categoria, evolução mensal e tendências de receitas e despesas.
+- Relatórios personalizados com exportação PDF e CSV.
+- Compromissos futuros e alertas locais configuráveis.
+- Esquema SQLite 3 e migração dos esquemas 1 e 2. Backup JSON 3 com importação de versões anteriores.
+- Nova ordem de navegação e componentes gráficos nativos Flutter.
+- Nenhuma versão anterior foi alterada. Os alertas aparecem dentro do aplicativo.
+
+
 ## 2.0.0
 
 ### Funcionalidades

@@ -28,3 +28,7 @@ A V2 adiciona orçamentos por período e categoria, metas com histórico de apor
 ## Referência de ferramentas
 
 A seleção de ferramentas da V2 foi inspirada no [Cashew](https://github.com/jameskokoska/Cashew) e em sua [interface web](https://budget-track.web.app/). As telas e a implementação da V2 foram desenvolvidas no próprio projeto. A versão mantém o funcionamento local do Finora.
+
+## Escopo da V3
+
+A V3 organiza a interface em um dashboard responsivo e uma central de análises. Os gráficos, relatórios e alertas usam os registros locais. Consulte [Dashboard e análises](DASHBOARD_V3.md) para as regras.

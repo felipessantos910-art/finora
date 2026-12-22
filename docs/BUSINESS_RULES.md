@@ -27,3 +27,7 @@ Os orçamentos somam despesas realizadas de cada categoria dentro do intervalo s
 Os aportes alteram o valor acumulado da meta e mantêm um histórico próprio. Eles não criam lançamentos no saldo.
 
 Recorrências semanais, mensais e anuais usam a data inicial como referência. Em meses curtos, a data é ajustada ao último dia disponível. O processamento avança a próxima execução e respeita a data final.
+
+## Análises da V3
+
+Candles usam o saldo de abertura, os extremos e o fechamento dos lançamentos realizados. O mapa soma o valor absoluto de entradas e saídas por dia. Projeções são estimativas identificadas e usam meses completos. As regras detalhadas estão em [Dashboard e análises](DASHBOARD_V3.md).

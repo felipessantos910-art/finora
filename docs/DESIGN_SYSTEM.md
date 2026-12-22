@@ -29,3 +29,7 @@ A navegação inferior destaca a ação central de adicionar. Formulários usam 
 ## Personalização da V2
 
 O usuário pode escolher uma das cores de destaque e exibir ou ocultar gráficos, transações recentes e atalhos de planejamento na tela inicial. Ícones e cores de categorias são selecionáveis.
+
+## Dashboard da V3
+
+A composição usa a referência neon fornecida, com cartões grafite, destaque verde e vermelho, ícones nativos e gráficos desenhados em Flutter. A disposição se adapta à largura da tela.

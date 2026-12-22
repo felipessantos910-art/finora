@@ -1,5 +1,26 @@
 # Estado do projeto
 
+## V3 · 3.0.0
+
+A V3 está em `V3/` e preserva as versões anteriores.
+
+- Dashboard responsivo com navegação mensal, indicadores, resumos e atalhos.
+- Candles financeiros, mapa de calor, distribuição por categoria e tendências mensais.
+- Relatórios com filtros, comparação e exportação PDF e CSV.
+- Compromissos futuros e alertas configuráveis no aplicativo.
+- Esquema SQLite 3 com migração dos esquemas 1 e 2 e backup JSON compatível.
+
+### Validação
+
+- Análise estática sem problemas.
+- 28 testes aprovados com `flutter test --concurrency=1`.
+- `flutter build apk --release` concluído. O APK foi conferido em `V3/build/app/outputs/flutter-apk/app-release.apk`.
+- A integridade do APK e a presença do código compilado foram verificadas.
+
+### Limites conhecidos
+
+Os alertas são avaliados com o aplicativo aberto ou retomado. O backup JSON contém dados em texto legível. O teste físico da V3 no Infinix Smart 8 permanece pendente. O build usa a assinatura de desenvolvimento do projeto Flutter.
+
 ## V2 · 2.0.0
 
 A V2 está em `V2/`, com planejamento e personalização locais.

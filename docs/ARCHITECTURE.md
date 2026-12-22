@@ -28,3 +28,7 @@ O GoRouter mantém as áreas Início, Relatórios, Transações e Perfil em uma 
 O módulo `features/planning` reúne orçamentos, metas, recorrências, categorias e análises. `PlanningRepository` concentra as operações e consultas do planejamento. Os providers Riverpod observam essas consultas e as preferências visuais.
 
 O aplicativo processa recorrências na abertura, na retomada e na virada do dia enquanto estiver aberto. O processamento usa transações locais e avança a próxima data da regra.
+
+## V3
+
+O módulo `features/intelligence` reúne as telas de análises e gráficos. `AnalyticsRepository` agrega o histórico no SQLite. `AlertRepository` calcula avisos locais e persiste preferências e leituras. O exportador de relatórios gera PDF e CSV.

@@ -30,3 +30,7 @@ O arquivo exportado contém dados em texto legível.
 As tabelas `budget_plans` e `budget_limits` armazenam períodos e limites por categoria. `goal_contributions` guarda o histórico de aportes. A tabela `settings_rows` recebe a cor de destaque e as preferências da tela inicial.
 
 A migração 1 → 2 preserva as tabelas anteriores e converte cada orçamento mensal em um plano com um limite. A versão do JSON também passa a 2. Backups da versão 1 são aceitos e seus orçamentos são convertidos na restauração.
+
+## Esquema 3
+
+As tabelas `alert_settings` e `alert_receipts` armazenam preferências e leituras dos alertas. A migração 1 → 3 ou 2 → 3 preserva os registros anteriores. O backup JSON 3 inclui essas tabelas e aceita versões 1 e 2.
