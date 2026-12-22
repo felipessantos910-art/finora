@@ -45,3 +45,7 @@ Na pasta `V2/`, execute os mesmos comandos de análise, testes e build. Os teste
 ## V3
 
 Na pasta `V3/`, execute `flutter analyze`, `flutter test --concurrency=1` e `flutter build apk --release`. Há testes de agregação de candles, filtros, alertas, exportação, migração e navegação.
+
+## V4
+
+Na pasta `V4/`, execute os comandos de análise, testes e build release. Os testes adicionais cobrem CSV conjunto e duplicatas, precisão em centavos, ordem intradiária, filtros por nome e tag, preferências e migração do esquema 3. O teste opcional com arquivo real aceita o caminho na variável `FINORA_CSV_SAMPLE` e usa apenas um banco em memória.

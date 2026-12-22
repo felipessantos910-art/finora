@@ -12,6 +12,10 @@ Planejamento com orçamentos, metas e recorrências, categorias personalizadas, 
 
 Dashboard de inteligência, candles, mapa de calor, tendências, relatórios PDF e CSV, compromissos futuros e alertas locais.
 
+## V4 · 4.0.0
+
+Dashboard personalizável, gráficos com detalhes por candle, importação conjunta de CSVs, filtros e imagens locais.
+
 ## Próximas versões
 
 Avaliar os resultados de uso no Infinix Smart 8 e a necessidade de notificações do sistema e personalização adicional. Priorizar estabilidade e utilidade.

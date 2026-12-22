@@ -31,3 +31,7 @@ Recorrências semanais, mensais e anuais usam a data inicial como referência. E
 ## Análises da V3
 
 Candles usam o saldo de abertura, os extremos e o fechamento dos lançamentos realizados. O mapa soma o valor absoluto de entradas e saídas por dia. Projeções são estimativas identificadas e usam meses completos. As regras detalhadas estão em [Dashboard e análises](DASHBOARD_V3.md).
+
+## Comparações da V4
+
+No mês atual, receitas, despesas e resultado são comparados com os mesmos dias do mês anterior, limitados ao último dia daquele mês. Meses concluídos são comparados integralmente. O saldo acumulado usa o fechamento do mês anterior como referência.

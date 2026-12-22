@@ -34,3 +34,7 @@ A migração 1 → 2 preserva as tabelas anteriores e converte cada orçamento m
 ## Esquema 3
 
 As tabelas `alert_settings` e `alert_receipts` armazenam preferências e leituras dos alertas. A migração 1 → 3 ou 2 → 3 preserva os registros anteriores. O backup JSON 3 inclui essas tabelas e aceita versões 1 e 2.
+
+## Esquema 4
+
+O esquema 4 acrescenta imagens às categorias e aos lançamentos, tags e dados de origem aos lançamentos, além de imagem de perfil, cor personalizada e organização do dashboard às configurações. Um índice auxilia a identificação de importações repetidas. As migrações a partir dos esquemas 1, 2 e 3 preservam os registros existentes. O backup JSON 4 aceita restauração das versões 1, 2 e 3.

@@ -1,5 +1,15 @@
 # Histórico de alterações
 
+## 4.0.0
+
+- Trading View com seleção de período, valores OHLC, volume e navegação no gráfico.
+- Importação conjunta e exportação CSV com cabeçalho opcional e identificação de possíveis duplicatas.
+- Pesquisa por nome, tag, categoria e arquivo com resumo dos resultados.
+- Fotos de perfil, imagens de categorias e lançamentos, cor HEX ou RGB e editor do dashboard.
+- Comparação mensal com dias equivalentes no mês em andamento.
+- Esquema SQLite e backup JSON 4 com migração dos dados anteriores.
+- Nenhuma funcionalidade foi removida. As versões anteriores permanecem independentes.
+
 ## 3.0.0
 
 - Dashboard responsivo com navegação mensal, indicadores e atalhos.

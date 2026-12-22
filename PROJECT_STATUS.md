@@ -1,5 +1,27 @@
 # Estado do projeto
 
+## V4 · 4.0.0
+
+A V4 está em `V4/` e mantém as versões anteriores independentes.
+
+- Trading View com seleção de candles, datas, valores, volume e navegação.
+- Importação conjunta e exportação CSV com cabeçalho opcional, prévia e identificação de possíveis duplicatas.
+- Pesquisa com filtros por nome, tag, categoria e arquivo, acompanhada de totais.
+- Imagens locais para perfil, categorias e transações. Links diretos podem ser usados para baixar imagens escolhidas.
+- Editor da tela inicial com ordem, visibilidade, largura e layout. Cor de destaque por HEX ou RGB.
+- Esquema SQLite 4 e backup JSON compatível com as versões anteriores.
+
+### Validação
+
+- `flutter analyze` concluído sem problemas.
+- `flutter test --concurrency=1` concluiu 35 testes, incluindo o CSV de referência com 8.928 registros. A importação e os totais foram conferidos em banco temporário.
+- `flutter build apk --release` concluído após limpeza. O APK está em `V4/build/app/outputs/flutter-apk/app-release.apk`.
+- A integridade do APK e o código compilado para ARM64, ARMv7 e x86-64 foram conferidos.
+
+### Limites conhecidos
+
+Imagens de sites exigem conexão para o download inicial. Os backups JSON contêm dados em texto legível. A assinatura do build local é a de desenvolvimento. O ADB não listou dispositivos conectados durante a validação, portanto o teste físico no Infinix Smart 8 permanece pendente.
+
 ## V3 · 3.0.0
 
 A V3 está em `V3/` e preserva as versões anteriores.

@@ -32,3 +32,7 @@ O aplicativo processa recorrências na abertura, na retomada e na virada do dia 
 ## V3
 
 O módulo `features/intelligence` reúne as telas de análises e gráficos. `AnalyticsRepository` agrega o histórico no SQLite. `AlertRepository` calcula avisos locais e persiste preferências e leituras. O exportador de relatórios gera PDF e CSV.
+
+## V4
+
+O módulo de personalização mantém a disposição do dashboard em um modelo de domínio serializado nas preferências. Os blocos observam os mesmos repositórios usados pelas telas de análise. O serviço de CSV interpreta os arquivos, prepara a prévia conjunta e grava a importação em uma transação SQLite. Imagens escolhidas pelo usuário são reduzidas e armazenadas localmente.

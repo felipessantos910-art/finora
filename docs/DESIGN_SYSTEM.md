@@ -33,3 +33,7 @@ O usuário pode escolher uma das cores de destaque e exibir ou ocultar gráficos
 ## Dashboard da V3
 
 A composição usa a referência neon fornecida, com cartões grafite, destaque verde e vermelho, ícones nativos e gráficos desenhados em Flutter. A disposição se adapta à largura da tela.
+
+## Personalização da V4
+
+A cor de destaque pode ser informada em HEX ou RGB. A tela inicial usa blocos nativos com ordem, visibilidade, largura e espaçamento configuráveis. Imagens locais de perfil, categoria e transação podem substituir os ícones padrão.
