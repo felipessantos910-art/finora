@@ -1,0 +1,21 @@
+# Regras financeiras
+
+## Valores
+
+Valores monetários são inteiros em centavos. A apresentação usa a moeda selecionada e a localização pt_BR. Alterar a moeda muda a unidade exibida, sem conversão.
+
+## Saldo e períodos
+
+O saldo disponível soma o saldo inicial às entradas realizadas e subtrai as saídas realizadas até hoje. O saldo inicial não é registrado como receita.
+
+Transações com data posterior a hoje são identificadas como agendadas e ficam fora dos totais realizados. Os intervalos de consulta usam início inclusivo e fim exclusivo.
+
+## Comparações
+
+A variação usa a diferença entre o resultado atual e o anterior, dividida pelo valor absoluto do resultado anterior. Quando a base anterior é zero, a interface informa que não há base para comparação.
+
+A média de despesas é calculada pelo total dividido pela quantidade de despesas, com arredondamento ao centavo mais próximo.
+
+## Validação
+
+Uma transação exige valor positivo, título e categoria compatível com seu tipo. O título pode ser preenchido automaticamente com o nome da categoria. A exclusão de uma transação requer confirmação.

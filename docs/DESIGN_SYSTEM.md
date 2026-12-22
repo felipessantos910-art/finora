@@ -1,0 +1,27 @@
+# Design system
+
+A referência visual está em `assets/reference/finora_reference.webp`. A interface utiliza componentes Flutter desenhados para o produto.
+
+## Cores
+
+| Token | Valor |
+| --- | --- |
+| Fundo principal | `#08090B` |
+| Fundo secundário | `#101114` |
+| Cartão | `#15171B` |
+| Superfície elevada | `#1C1F24` |
+| Borda | `#25282D` |
+| Verde principal | `#75D995` |
+| Verde secundário | `#42B875` |
+| Verde escuro | `#183A2A` |
+| Vermelho | `#F06B80` |
+| Vermelho escuro | `#3B2029` |
+| Texto principal | `#F4F4F5` |
+| Texto secundário | `#A0A1A7` |
+| Texto terciário | `#686B73` |
+
+## Tipografia e composição
+
+Inter é incluída nos assets com sua licença. Títulos e valores recebem maior peso. Cartões têm cantos arredondados e bordas discretas. O verde identifica ações principais e entradas. O vermelho identifica saídas e ações destrutivas.
+
+A navegação inferior destaca a ação central de adicionar. Formulários usam rolagem e respeitam as áreas seguras. Os gráficos são desenhados a partir de agregações locais.

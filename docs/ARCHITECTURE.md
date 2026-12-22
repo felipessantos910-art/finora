@@ -1,0 +1,24 @@
+# Arquitetura
+
+A aplicação Flutter usa módulos por funcionalidade e uma camada de dados compartilhada.
+
+## Camadas
+
+- `lib/app` configura o aplicativo, as rotas GoRouter e a navegação inferior.
+- `lib/features` reúne as telas de boas-vindas, início, transações, relatórios e configurações.
+- `lib/core` concentra tema, componentes e apresentação monetária.
+- `lib/domain` define modelos e regras financeiras em centavos.
+- `lib/data` expõe operações e consultas ao restante do aplicativo.
+- `lib/database` define o esquema Drift e o código gerado.
+- `lib/services` contém a importação e a exportação de dados.
+- `lib/shared` conecta os fluxos reativos ao Riverpod.
+
+## Fluxo
+
+As telas observam providers. Os providers acessam o repositório, que executa consultas Drift. Alterações no SQLite atualizam os fluxos observados pelas telas.
+
+Consultas de totais e categorias são agregadas no banco. O histórico carrega inicialmente até 50 registros e permite ampliar a lista.
+
+## Navegação
+
+O GoRouter mantém as áreas Início, Relatórios, Transações e Perfil em uma rota com navegação inferior. A ação central abre o formulário de transação.
