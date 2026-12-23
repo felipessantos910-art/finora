@@ -1,12 +1,40 @@
 # Finora
 
+O Finora é um organizador financeiro pessoal para Android. Ele ajuda a registrar receitas e despesas, acompanhar saldos e entender os gastos por meio de relatórios, gráficos e planejamento.
+
 Codado com IA, design feito por mim. Estou apenas me divertindo com IA e explorando ideias. Sou apenas um entusiasta.
 
 Se quiser modificar o Finora, fique à vontade. Vou gostar de ver suas ideias e melhorias. Contribuições e forks são bem-vindos!
 
-O projeto está disponível sob a [licença MIT](LICENSE).
+## O que o aplicativo faz
 
-Finora é um organizador financeiro pessoal para Android. O aplicativo funciona com registros manuais e armazenamento SQLite local.
+- Registra entradas e saídas manualmente e organiza os dados em carteiras e categorias.
+- Mostra saldos, gráficos, comparações e relatórios de cada carteira.
+- Oferece orçamentos, metas, recorrências e análises locais.
+- Importa e exporta movimentações em CSV e permite backup e restauração em JSON.
+- Permite personalizar a tela inicial, a cor de destaque e os ícones das carteiras.
+
+Os dados financeiros ficam no dispositivo. O app não conecta contas bancárias, realiza pagamentos ou transfere dinheiro. Carteiras de moedas diferentes são apresentadas separadamente, sem cotação automática.
+
+## Capturas do aplicativo
+
+As imagens foram extraídas de uma gravação do app. Dados pessoais e financeiros visíveis foram ocultados.
+
+| Boas-vindas | Painel | Nova transação |
+| --- | --- | --- |
+| <a href="docs/screenshots/01-boas-vindas.png"><img src="docs/screenshots/01-boas-vindas.png" alt="Tela de boas-vindas do Finora" width="210"></a> | <a href="docs/screenshots/03-painel.png"><img src="docs/screenshots/03-painel.png" alt="Painel com valores ocultados" width="210"></a> | <a href="docs/screenshots/04-transacao.png"><img src="docs/screenshots/04-transacao.png" alt="Formulário de nova transação" width="210"></a> |
+
+[Ver todas as capturas](docs/screenshots/README.md)
+
+## Imperfeições e cuidados
+
+O código foi desenvolvido com auxílio de IA e ainda pode conter erros de cálculo, importação ou interface. Alguns rótulos do resumo podem ficar próximos em telas menores. Confira os resultados antes de usá-los para decisões financeiras e mantenha uma cópia dos seus dados.
+
+O backup JSON contém dados legíveis. A instalação e o desempenho no Infinix Smart 8 ainda precisam de validação física. O APK publicado usa assinatura de desenvolvimento.
+
+[Baixar a release V5.0.0](https://github.com/felipessantos910-art/finora/releases/tag/v5.0.0)
+
+O projeto está disponível sob a [licença MIT](LICENSE). Veja também as [instruções para contribuir](CONTRIBUTING.md).
 
 ## Versões
 
