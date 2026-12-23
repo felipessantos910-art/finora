@@ -1,5 +1,11 @@
 # Finora
 
+Codado com IA, design feito por mim. Estou apenas me divertindo com IA e explorando ideias. Sou apenas um entusiasta.
+
+Se quiser modificar o Finora, fique à vontade. Vou gostar de ver suas ideias e melhorias. Contribuições e forks são bem-vindos!
+
+O projeto está disponível sob a [licença MIT](LICENSE).
+
 Finora é um organizador financeiro pessoal para Android. O aplicativo funciona com registros manuais e armazenamento SQLite local.
 
 ## Versões
