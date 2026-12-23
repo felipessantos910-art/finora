@@ -1,5 +1,14 @@
 # Histórico de alterações
 
+## 5.0.0
+
+- Redesenho da entrada, configuração inicial, carteira no início e configurações.
+- Carteiras independentes com moedas fiduciárias e criptoativos, ícones e imagens locais.
+- Relatórios, análises e planejamento por carteira, com visão geral agrupada por moeda.
+- Importação CSV incremental com prévia e retomada de lotes preparados.
+- Esquema SQLite e backup JSON 5 com migração dos dados anteriores.
+- As versões V1 a V4 permanecem independentes.
+
 ## 4.0.0
 
 - Trading View com seleção de período, valores OHLC, volume e navegação no gráfico.

@@ -1,5 +1,19 @@
 # Estado do projeto
 
+## V5 · 5.0.0
+
+A V5 está em `V5/` e preserva as versões anteriores. A interface inicial, o dashboard e as configurações incorporam a carteira ativa. Carteiras, moedas, relatórios e planejamento usam persistência local. A importação CSV processa arquivos em blocos.
+
+### Validação
+
+- Análise estática sem problemas.
+- `flutter test --concurrency=1` aprovou 44 testes, incluindo troca visual de carteira, migração de uma base V4, imagens e importação de 100.001 linhas.
+- O APK release foi compilado em `V5/build/app/outputs/flutter-apk/app-release.apk`. A integridade do arquivo e os binários ARM64, ARMv7 e x86-64 foram conferidos.
+
+### Limites conhecidos
+
+O ADB não listou dispositivos conectados. O teste físico no Infinix Smart 8 permanece pendente. O backup JSON utiliza memória proporcional ao tamanho do arquivo e contém dados legíveis. A assinatura local é a de desenvolvimento. A visão geral separa os saldos por moeda sem cotação automática.
+
 ## V4 · 4.0.0
 
 A V4 está em `V4/` e mantém as versões anteriores independentes.

@@ -16,6 +16,10 @@ Dashboard de inteligência, candles, mapa de calor, tendências, relatórios PDF
 
 Dashboard personalizável, gráficos com detalhes por candle, importação conjunta de CSVs, filtros e imagens locais.
 
+## V5 · 5.0.0
+
+Carteiras independentes, moedas com precisão própria, redesign das telas iniciais e importação incremental.
+
 ## Próximas versões
 
 Avaliar os resultados de uso no Infinix Smart 8 e a necessidade de notificações do sistema e personalização adicional. Priorizar estabilidade e utilidade.
